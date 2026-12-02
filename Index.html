@@ -1,0 +1,310 @@
+!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f7f3e9" />
+  <title>Faizanoor & Irfan | Wedding Invitation</title>
+  <style>
+    :root {
+      --ivory: #f7f3e9;
+      --paper: #fffdf8;
+      --sage: #788873;
+      --deep-sage: #465b4b;
+      --gold: #b49a5a;
+      --ink: #30382f;
+      --muted: #73776d;
+      --line: rgba(120, 136, 115, .25);
+      --serif: Georgia, "Times New Roman", serif;
+      --sans: "Trebuchet MS", Arial, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--ivory);
+      font-family: var(--sans);
+      line-height: 1.65;
+    }
+    a { color: inherit; }
+    .topbar {
+      position: absolute; inset: 0 0 auto; z-index: 2;
+      display: flex; justify-content: center; padding: 22px 16px;
+      color: #fffdf8; letter-spacing: .18em; text-transform: uppercase;
+      font-size: .68rem;
+    }
+    .hero {
+      min-height: 94vh;
+      display: grid; place-items: center; text-align: center;
+      padding: 100px 22px 70px; position: relative; overflow: hidden;
+      color: var(--paper);
+      background:
+        radial-gradient(ellipse at 50% 42%, rgba(255,255,255,.10), transparent 48%),
+        linear-gradient(145deg, #33483b 0%, #607360 55%, #83917a 100%);
+    }
+    .hero::before, .hero::after {
+      content: ""; position: absolute; width: 310px; height: 310px;
+      border: 1px solid rgba(213,190,128,.48); border-radius: 50%;
+      transform: rotate(-25deg);
+    }
+    .hero::before { top: -190px; left: -110px; }
+    .hero::after { bottom: -210px; right: -90px; width: 390px; height: 390px; }
+    .hero-inner { position: relative; z-index: 1; max-width: 780px; }
+    .eyebrow {
+      color: #e2d3a8; text-transform: uppercase; letter-spacing: .28em;
+      font-size: .72rem; margin: 0 0 24px;
+    }
+    h1, h2, h3 { font-family: var(--serif); font-weight: 400; }
+    .hero h1 { font-size: clamp(3.2rem, 10vw, 7rem); line-height: .98; margin: 0; }
+    .ampersand { color: #d7c18b; font-style: italic; font-size: .7em; }
+    .hero-date { margin: 28px 0 8px; letter-spacing: .16em; text-transform: uppercase; font-size: .9rem; }
+    .hero-place { color: rgba(255,253,248,.82); font-size: .9rem; }
+    .ornament { color: #d7c18b; font-size: 1.4rem; margin: 22px 0; }
+    .nav {
+      display: flex; justify-content: center; flex-wrap: wrap; gap: 24px;
+      padding: 15px 18px; background: var(--paper); border-bottom: 1px solid var(--line);
+      position: sticky; top: 0; z-index: 5;
+    }
+    .nav a { text-decoration: none; color: var(--deep-sage); font-size: .72rem; letter-spacing: .12em; text-transform: uppercase; }
+    .nav a:hover { color: var(--gold); }
+    section { padding: 88px 20px; }
+    .section-inner { width: min(100%, 900px); margin: auto; text-align: center; }
+    .kicker { color: var(--gold); text-transform: uppercase; letter-spacing: .2em; font-size: .7rem; margin-bottom: 10px; }
+    h2 { font-size: clamp(2.2rem, 6vw, 3.4rem); color: var(--deep-sage); margin: 0 0 18px; }
+    .intro { max-width: 620px; margin: 0 auto; color: var(--muted); }
+    .countdown-section { background: #e9ede4; }
+    .countdown { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; max-width: 620px; margin: 36px auto 0; }
+    .time-box { padding: 22px 10px; background: rgba(255,253,248,.78); border: 1px solid var(--line); }
+    .time-box strong { display: block; font: 2.2rem var(--serif); color: var(--deep-sage); }
+    .time-box span { color: var(--muted); font-size: .66rem; letter-spacing: .14em; text-transform: uppercase; }
+    .story { background: var(--paper); }
+    .story-copy { max-width: 650px; margin: 0 auto; color: var(--muted); }
+    .story-copy p { margin: 12px 0; }
+    .family { margin-top: 28px; color: var(--deep-sage); font-family: var(--serif); font-size: 1.15rem; }
+    .events { background: var(--ivory); }
+    .event-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 38px; text-align: left; }
+    .event-card {
+      padding: 26px 22px; background: var(--paper); border: 1px solid var(--line);
+      border-top: 3px solid var(--gold);
+    }
+    .event-card .event-date { color: var(--gold); letter-spacing: .12em; font-size: .7rem; text-transform: uppercase; }
+    .event-card h3 { font-size: 1.8rem; color: var(--deep-sage); margin: 8px 0; }
+    .event-card p { color: var(--muted); margin: 0; font-size: .9rem; }
+    .venue { background: #e9ede4; }
+    .venue-card {
+      max-width: 650px; margin: 34px auto 0; padding: 36px 24px;
+      background: var(--paper); border: 1px solid var(--line);
+    }
+    .venue-card h3 { font-size: 1.8rem; color: var(--deep-sage); margin: 0 0 8px; }
+    .venue-card p { color: var(--muted); margin: 0 0 22px; }
+    .button {
+      display: inline-block; padding: 12px 22px; background: var(--deep-sage);
+      color: white; text-decoration: none; border: 0; cursor: pointer;
+      font: inherit; font-size: .75rem; letter-spacing: .12em; text-transform: uppercase;
+      transition: background .2s, transform .2s;
+    }
+    .button:hover { background: var(--sage); transform: translateY(-2px); }
+    .rsvp { background: var(--paper); }
+    form { max-width: 520px; margin: 32px auto 0; text-align: left; }
+    label { display: block; margin: 15px 0 6px; color: var(--deep-sage); font-size: .82rem; }
+    input, select, textarea {
+      width: 100%; padding: 13px 14px; border: 1px solid var(--line);
+      background: #fffefa; color: var(--ink); font: inherit; border-radius: 0;
+    }
+    input:focus, select:focus, textarea:focus { outline: 2px solid rgba(180,154,90,.35); border-color: var(--gold); }
+    textarea { min-height: 90px; resize: vertical; }
+    form .button { margin-top: 20px; width: 100%; }
+    #rsvpMessage { min-height: 26px; margin-top: 15px; color: var(--deep-sage); text-align: center; }
+    footer { padding: 34px 18px; text-align: center; background: #33483b; color: rgba(255,253,248,.8); font-size: .78rem; }
+    footer span { color: #d7c18b; font-family: var(--serif); font-size: 1.1rem; }
+    .reveal { opacity: 0; transform: translateY(22px); transition: opacity .7s ease, transform .7s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    @media (max-width: 650px) {
+      .hero { min-height: 84vh; }
+      .nav { gap: 13px; }
+      .nav a { font-size: .62rem; }
+      section { padding: 68px 18px; }
+      .countdown { gap: 7px; }
+      .time-box { padding: 17px 5px; }
+      .time-box strong { font-size: 1.7rem; }
+      .time-box span { font-size: .58rem; }
+      .event-grid { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero" id="home">
+    <div class="topbar">Together with our families</div>
+    <div class="hero-inner">
+      <p class="eyebrow">A celebration of love</p>
+      <h1>Faizanoor <span class="ampersand">&</span><br>Irfan</h1>
+      <div class="ornament">✦ &nbsp; ❦ &nbsp; ✦</div>
+      <p class="hero-date">23 May 2027 &nbsp; · &nbsp; 11:00 PM</p>
+      <p class="hero-place">Hussaini Committee Hall · Betma</p>
+    </div>
+  </header>
+
+  <nav class="nav" aria-label="Main navigation">
+    <a href="#story">Our Story</a><a href="#countdown">Countdown</a><a href="#events">Events</a><a href="#venue">Venue</a><a href="#rsvp">RSVP</a>
+  </nav>
+
+  <main>
+    <section class="countdown-section" id="countdown">
+      <div class="section-inner reveal">
+        <p class="kicker">The big day is approaching</p>
+        <h2>Counting down to forever</h2>
+        <p class="intro">We can't wait to celebrate this beautiful day with you.</p>
+        <div class="countdown" aria-live="polite">
+          <div class="time-box"><strong id="days">—</strong><span>Days</span></div>
+          <div class="time-box"><strong id="hours">—</strong><span>Hours</span></div>
+          <div class="time-box"><strong id="minutes">—</strong><span>Minutes</span></div>
+          <div class="time-box"><strong id="seconds">—</strong><span>Seconds</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="story" id="story">
+      <div class="section-inner reveal">
+        <p class="kicker">A little about us</p>
+        <h2>Our Story</h2>
+        <!-- EDIT: Replace this sample story with your own couple story. -->
+        <div class="story-copy">
+          <p>Two hearts, two families, and one beautiful journey beginning together. With gratitude and joy, we invite you to be part of the memories we will cherish forever.</p>
+          <p>Your presence and blessings will make our celebration even more special.</p>
+        </div>
+        <div class="family">
+          Faizanoor Khan<br />
+          <small style="font: .82rem var(--sans); color:var(--muted)">Daughter of Firoj Khan</small>
+          <div class="ornament">♡</div>
+          Irfan Khan<br />
+          <small style="font: .82rem var(--sans); color:var(--muted)">Son of Dilavar</small>
+        </div>
+      </div>
+    </section>
+
+    <section class="events" id="events">
+      <div class="section-inner reveal">
+        <p class="kicker">Save the dates</p>
+        <h2>Wedding Celebrations</h2>
+        <p class="intro">Three days of happiness, traditions, and togetherness.</p>
+        <div class="event-grid">
+          <article class="event-card">
+            <span class="event-date">22 May 2027</span>
+            <h3>Haldi</h3>
+            <p>A joyful gathering filled with colour, laughter, and blessings.</p>
+          </article>
+          <article class="event-card">
+            <span class="event-date">23 May 2027 · 11:00 PM</span>
+            <h3>Baraat</h3>
+            <p>Join us as we celebrate the wedding day of Faizanoor and Irfan.</p>
+          </article>
+          <article class="event-card">
+            <span class="event-date">24 May 2027</span>
+            <h3>Reception</h3>
+            <p>We look forward to celebrating this new beginning with you.</p>
+          </article>
+        </div>
+        <!-- EDIT: Add event-specific times or extra details inside each event card. -->
+      </div>
+    </section>
+
+    <section class="venue" id="venue">
+      <div class="section-inner reveal">
+        <p class="kicker">Where we meet</p>
+        <h2>The Venue</h2>
+        <div class="venue-card">
+          <div class="ornament">⌖</div>
+          <h3>Hussaini Committee Hall</h3>
+          <p>Betma, Madhya Pradesh, India</p>
+          <a class="button" href="https://maps.app.goo.gl/H8kBVwZGDFymrcgC7" target="_blank" rel="noopener noreferrer">Get Directions</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="rsvp" id="rsvp">
+      <div class="section-inner reveal">
+        <p class="kicker">Kindly respond</p>
+        <h2>Will You Join Us?</h2>
+        <p class="intro">Please let us know if you can celebrate with us.</p>
+        <form id="rsvpForm">
+          <label for="guestName">Your name</label>
+          <input id="guestName" name="guestName" type="text" placeholder="Enter your name" required />
+          <label for="attendance">Will you attend?</label>
+          <select id="attendance" name="attendance" required>
+            <option value="">Please choose</option>
+            <option value="Joyfully accepts">Joyfully accepts</option>
+            <option value="Regretfully declines">Regretfully declines</option>
+          </select>
+          <label for="guests">Number of guests</label>
+          <select id="guests" name="guests">
+            <option>1</option><option>2</option><option>3</option><option>4</option><option>5</option>
+          </select>
+          <label for="message">A message for the couple (optional)</label>
+          <textarea id="message" name="message" placeholder="Write your wishes..."></textarea>
+          <button class="button" type="submit">Send RSVP</button>
+          <p id="rsvpMessage" role="status"></p>
+        </form>
+        <!-- NOTE: This demo RSVP form shows confirmation in the browser only.
+             To collect responses, connect it to a form service or your own backend. -->
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>Faizanoor & Irfan</span><br />
+    With love, we look forward to celebrating with you.
+  </footer>
+
+  <script>
+    // EDIT: Wedding date/time below. India Standard Time is UTC+05:30.
+    const weddingDate = new Date("2027-05-23T23:00:00+05:30").getTime();
+
+    function updateCountdown() {
+      const distance = weddingDate - Date.now();
+      if (distance <= 0) {
+        ["days", "hours", "minutes", "seconds"].forEach(id => document.getElementById(id).textContent = "0");
+        return;
+      }
+      const units = {
+        days: Math.floor(distance / (1000 * 60 * 60 * 24)),
+        hours: Math.floor((distance / (1000 * 60 * 60)) % 24),
+        minutes: Math.floor((distance / (1000 * 60)) % 60),
+        seconds: Math.floor((distance / 1000) % 60)
+      };
+      Object.entries(units).forEach(([id, value]) => {
+        document.getElementById(id).textContent = String(value).padStart(2, "0");
+      });
+    }
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    // Subtle reveal animation as sections enter the screen.
+    const revealObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll(".reveal").forEach(el => revealObserver.observe(el));
+
+    // Front-end RSVP confirmation. Connect a backend to save guest responses.
+    document.getElementById("rsvpForm").addEventListener("submit", function(event) {
+      event.preventDefault();
+      const name = document.getElementById("guestName").value.trim();
+      const attendance = document.getElementById("attendance").value;
+      const guests = document.getElementById("guests").value;
+      document.getElementById("rsvpMessage").textContent =
+        `Thank you, ${name}! Your response: ${attendance} (${guests} guest${guests === "1" ? "" : "s"}).`;
+      this.reset();
+    });
+  </script>
+</body>
+</html>
